@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Organic Zone - Add Product</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.add-product-page{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    linear-gradient(rgba(0,0,0,.45),
+    rgba(0,0,0,.45)),
+    url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1600");
+
+    background-size:cover;
+    background-position:center;
+}
+
+.product-card{
+    width:550px;
+    background:white;
+    border-radius:20px;
+    padding:40px;
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+.logo{
+    text-align:center;
+    font-size:50px;
+}
+
+.form-control{
+    height:50px;
+}
+
+.btn-product{
+    width:100%;
+    height:50px;
+    border:none;
+    border-radius:10px;
+    background:#198754;
+    color:white;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-product:hover{
+    background:#146c43;
+}
+
+.back-link{
+    display:block;
+    text-align:center;
+    margin-top:20px;
+    text-decoration:none;
+    color:#198754;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-success">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="index.html">
+            🌿 Organic Zone
+        </a>
+
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="products.html">Products</a>
+            <a class="nav-link" href="login.html">Login</a>
+            <a class="nav-link" href="register.html">Register</a>
+        </div>
+
+    </div>
+</nav>
+
+<div class="add-product-page">
+
+    <div class="product-card">
+
+        <div class="logo">
+            🌾
+        </div>
+
+        <h2 class="text-center mb-4">
+            Add New Product
+        </h2>
+
+        <form id="productForm">
+
+            <div class="mb-3">
+                <input
+                    type="text"
+                    id="name"
+                    class="form-control"
+                    placeholder="Product Name"
+                    required>
+            </div>
+
+            <div class="mb-3">
+                <input
+                    type="text"
+                    id="category"
+                    class="form-control"
+                    placeholder="Category"
+                    required>
+            </div>
+
+            <div class="mb-3">
+                <input
+                    type="number"
+                    id="price"
+                    class="form-control"
+                    placeholder="Price"
+                    required>
+            </div>
+
+            <div class="mb-3">
+                <input
+                    type="number"
+                    id="quantity"
+                    class="form-control"
+                    placeholder="Quantity"
+                    required>
+            </div>
+
+            <div class="mb-3">
+                <input
+                    type="email"
+                    id="farmerEmail"
+                    class="form-control"
+                    placeholder="Farmer Email"
+                    required>
+            </div>
+
+            <button
+                type="submit"
+                class="btn-product">
+
+                Add Product
+
+            </button>
+
+        </form>
+
+        <a
+            href="index.html"
+            class="back-link">
+
+            ⬅ Back to Home
+
+        </a>
+
+    </div>
+
+</div>
+
+<script src="js/add-product.js"></script>
+
+</body>
+</html>

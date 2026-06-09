@@ -1,0 +1,110 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Segoe UI, sans-serif;
+    background:#f5f7f3;
+}
+
+.hero{
+    height:90vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+
+    background:
+    linear-gradient(rgba(0,0,0,.45),
+    rgba(0,0,0,.45)),
+    url("https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1600");
+    
+    background-size:cover;
+    background-position:center;
+}
+
+.feature-card{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.feature-card:hover{
+    transform:translateY(-8px);
+}
+
+.card{
+    background:white;
+    width:380px;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+
+.center-page{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f5f7f3;
+}
+
+.card input,
+.card select{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+.card button{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    background:#198754;
+    color:white;
+    border:none;
+    border-radius:8px;
+}
+
+.card button:hover{
+    background:#146c43;
+}
+
+#searchInput{
+    width:400px;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #ddd;
+}
+
+#productList{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+    width:90%;
+    margin:auto;
+    margin-top:30px;
+}
+
+.product-card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.footer{
+    text-align:center;
+    padding:20px;
+    background:#198754;
+    color:white;
+}
