@@ -1,3 +1,37 @@
+const userEmail =
+    localStorage.getItem("userEmail");
+
+const userRole =
+    localStorage.getItem("userRole");
+
+if(!userEmail){
+
+    window.location.href =
+        "login.html";
+
+}
+
+if(userRole === "FARMER"){
+
+    window.location.href =
+        "my-products.html";
+
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const profileEmail =
+        document.getElementById("profileEmail");
+
+    if(profileEmail){
+
+        profileEmail.textContent =
+            userEmail;
+
+    }
+
+});
+
 document.addEventListener("DOMContentLoaded", () => {
 
     const params = new URLSearchParams(window.location.search);
@@ -51,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const order = {
             productId: productId,
-            buyerEmail: document.getElementById("buyerEmail").value,
+            buyerEmail: localStorage.getItem("userEmail"),
             quantity: Number(quantityInput.value)
         };
 
@@ -69,4 +103,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
+function logout(){
+
+    localStorage.removeItem("userEmail");
+
+    localStorage.removeItem("userRole");
+
+    window.location.href =
+        "login.html";
+
+}
 

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Organic Zone - Cart</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    background:#f5f7f3;
+}
+
+.cart-card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-success">
+
+```
+<div class="container">
+
+    <a class="navbar-brand fw-bold" href="products.html">
+        🌿 Organic Zone
+    </a>
+
+    <div class="navbar-nav ms-auto align-items-center">
+
+        <a class="nav-link me-3"
+           href="products.html">
+
+            Products
+
+        </a>
+
+        <a class="nav-link me-3"
+           href="orders.html">
+
+            📦 Orders
+
+        </a>
+
+        <div class="dropdown">
+
+            <button
+                class="btn btn-success dropdown-toggle"
+                type="button"
+                data-bs-toggle="dropdown">
+
+                👤
+
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end">
+
+                <li>
+                    <span class="dropdown-item-text fw-bold">
+                         <span id="profileEmail"></span>
+                    </span>
+                </li>
+
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+
+                <li>
+                    <a class="dropdown-item"
+                       href="#"
+                       onclick="logout()">
+
+                        Logout
+
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+```
+
+</nav>
+
+<div class="container mt-5">
+
+```
+<h2 class="mb-4">
+    🛒 My Cart
+</h2>
+
+<div id="cartItems"></div>
+```
+
+</div>
+
+<script>
+
+const userEmail =
+    localStorage.getItem("userEmail");
+
+if(!userEmail){
+    window.location.href = "login.html";
+}
+
+document.getElementById("profileEmail")
+    .textContent = userEmail;
+
+const cartKey =
+    "cart_" + userEmail;
+
+let cart =
+    JSON.parse(localStorage.getItem(cartKey)) || [];
+
+const cartItems =
+    document.getElementById("cartItems");
+
+function loadCart(){
+
+    cartItems.innerHTML = "";
+
+    let totalAmount = 0;
+
+    if(cart.length === 0){
+
+        cartItems.innerHTML = `
+            <div class="alert alert-info">
+                Cart is Empty
+            </div>
+        `;
+
+        return;
+    }
+
+    cart.forEach((product,index)=>{
+
+        totalAmount +=
+            Number(product.price) *
+            Number(product.cartQuantity || 1);
+
+        cartItems.innerHTML += `
+
+        <div class="cart-card">
+
+            <h4>${product.name}</h4>
+
+            <p>
+                Category: ${product.category}
+            </p>
+
+            <p>
+                Price: ₹${product.price}
+            </p>
+
+            <p>
+                Quantity: ${product.cartQuantity || 1}
+            </p>
+
+            <p>
+                Subtotal:
+                ₹${product.price * (product.cartQuantity || 1)}
+            </p>
+
+            <div class="d-flex gap-2">
+
+                <button
+                    class="btn btn-secondary"
+                    onclick="decreaseQuantity(${index})">
+
+                    -
+
+                </button>
+
+                <button
+                    class="btn btn-secondary"
+                    onclick="increaseQuantity(${index})">
+
+                    +
+
+                </button>
+
+                <button
+                    class="btn btn-danger"
+                    onclick="removeItem(${index})">
+
+                    Remove
+
+                </button>
+
+            </div>
+
+        </div>`;
+
+    });
+
+    cartItems.innerHTML += `
+
+        <div class="cart-card">
+
+            <h3>
+                Total Amount: ₹${totalAmount}
+            </h3>
+
+            <button
+                class="btn btn-success"
+                onclick="placeOrder()">
+
+                Place Order
+
+            </button>
+
+        </div>`;
+
+}
+
+function removeItem(index){
+
+    cart.splice(index,1);
+
+    localStorage.setItem(
+        cartKey,
+        JSON.stringify(cart)
+    );
+
+    loadCart();
+
+}
+
+function increaseQuantity(index){
+
+    cart[index].cartQuantity =
+        (cart[index].cartQuantity || 1) + 1;
+
+    localStorage.setItem(
+        cartKey,
+        JSON.stringify(cart)
+    );
+
+    loadCart();
+
+}
+
+function decreaseQuantity(index){
+
+    if((cart[index].cartQuantity || 1) > 1){
+
+        cart[index].cartQuantity--;
+
+        localStorage.setItem(
+            cartKey,
+            JSON.stringify(cart)
+        );
+
+        loadCart();
+
+    }
+
+}
+
+function placeOrder(){
+
+    const orderKey =
+        "orders_" + userEmail;
+
+    const existingOrders =
+        JSON.parse(
+            localStorage.getItem(orderKey)
+        ) || [];
+
+    cart.forEach(item => {
+
+        item.orderDate =
+            new Date().toLocaleDateString();
+
+    });
+
+    const updatedOrders =
+        [...existingOrders, ...cart];
+
+    localStorage.setItem(
+        orderKey,
+        JSON.stringify(updatedOrders)
+    );
+
+    localStorage.removeItem(cartKey);
+
+    alert("Order placed successfully!");
+
+    window.location.href =
+        "orders.html";
+
+}
+
+function logout(){
+
+    localStorage.removeItem("userEmail");
+
+    localStorage.removeItem("userRole");
+
+    window.location.href =
+        "login.html";
+
+}
+
+loadCart();
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

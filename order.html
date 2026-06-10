@@ -79,19 +79,77 @@
 <body>
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+
     <div class="container">
 
-        <a class="navbar-brand fw-bold" href="index.html">
+        <a class="navbar-brand fw-bold" href="products.html">
             🌿 Organic Zone
         </a>
 
-        <div class="navbar-nav ms-auto">
-            <a class="nav-link" href="products.html">Products</a>
-            <a class="nav-link" href="login.html">Login</a>
-            <a class="nav-link" href="register.html">Register</a>
+        <div class="navbar-nav ms-auto align-items-center">
+
+            <a class="nav-link me-3"
+               href="products.html">
+
+                Products
+
+            </a>
+
+            <a class="nav-link me-3"
+               href="cart.html">
+
+                🛒 Cart
+
+            </a>
+
+            <a class="nav-link me-3"
+               href="orders.html">
+
+                📦 Orders
+
+            </a>
+
+            <div class="dropdown">
+
+                <button
+                    class="btn btn-success dropdown-toggle"
+                    type="button"
+                    data-bs-toggle="dropdown">
+
+                    👤
+
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-end">
+
+                    <li>
+                        <span class="dropdown-item-text fw-bold">
+                            📧 <span id="profileEmail"></span>
+                        </span>
+                    </li>
+
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item"
+                           href="#"
+                           onclick="logout()">
+
+                            Logout
+
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
         </div>
 
     </div>
+
 </nav>
 
 <div class="order-page">
@@ -112,16 +170,6 @@
                 type="hidden"
                 id="productId">
 
-            <div class="mb-3">
-
-                <input
-                    type="email"
-                    id="buyerEmail"
-                    class="form-control"
-                    placeholder="Enter Buyer Email"
-                    required>
-
-            </div>
 
             <div class="mb-3">
 
@@ -167,6 +215,7 @@
 
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="js/order.js"></script>
 
 </body>

@@ -28,7 +28,7 @@ document.getElementById("loginForm").addEventListener("submit", async function (
         localStorage.setItem("userRole", data.role);
 
         if (data.role === "FARMER") {
-            window.location.href = "add-product.html";
+            window.location.href = "my-products.html";
         } else {
             window.location.href = "products.html";
         }
